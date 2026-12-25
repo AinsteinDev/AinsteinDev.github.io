@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumen Arena: AR Shooter</title>
+<meta name="description" content="Laser tag in your own room. Play against friends, team up in co-op or fight drones alone.">
+<meta property="og:title" content="Lumen Arena: AR Shooter"><meta property="og:description" content="Laser tag in your own room."><meta property="og:image" content="https://ainsteindev.github.io/games/lumen-arena/share.jpg">
+<link rel="icon" href="games/lumen-arena/icon.png">
+<style>
+@font-face{font-family:Osw;src:url(games/lumen-arena/Oswald-Bold.ttf);font-display:swap}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:#060b2c}
+body{color:#dfe9ff;font:18px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;background:radial-gradient(900px 600px at 8% 28%,#0b5cff55,transparent),radial-gradient(900px 700px at 96% 52%,#a020ff44,transparent),radial-gradient(900px 600px at 20% 88%,#00d5ff3d,transparent),#070d34}
+h1,h2,h3,.b,nav a{font-family:Osw,Impact,sans-serif;font-style:italic;text-transform:uppercase;line-height:1.12;color:#fff}
+a{color:#35e6ff}img{display:block;max-width:100%}
+.w{width:min(1160px,100% - 36px);margin:auto}
+nav{position:absolute;z-index:3;left:0;right:0;top:0}nav .w{display:flex;gap:26px;justify-content:flex-end;padding:20px 0}
+nav a{text-decoration:none;font-size:17px;text-shadow:0 2px 8px #000}nav a:hover{color:#35e6ff}
+.hero{position:relative;min-height:min(820px,100vh);display:flex;align-items:center;padding:90px 0 70px;background:linear-gradient(90deg,#060b2c 0,#060b2ce0 26%,#060b2c00 52%),linear-gradient(0deg,#070d34 0,transparent 26%),url(games/lumen-arena/hero.jpg) right 42%/auto 112% no-repeat #060b2c}
+.hero .in{max-width:430px}.hero img{width:min(430px,86vw);filter:drop-shadow(0 0 26px #19b8ff99)}
+h1{font-size:clamp(34px,5vw,58px);margin:26px 0 12px;text-shadow:0 3px 0 #0a1a66,0 0 26px #16c8ff88}h1 i{color:#28e8ff}
+.hero p{font-size:20px;text-shadow:0 1px 6px #000}
+.b{display:inline-block;margin:26px 12px 0 0;padding:15px 30px;font-size:21px;text-decoration:none;background:linear-gradient(#ff8a24,#ee5a08);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));transition:filter .15s,transform .15s}
+.b:hover{filter:brightness(1.15);transform:translateY(-2px)}.b.s{background:linear-gradient(#2348c8,#152c8c)}
+section{padding:56px 0}h2{font-size:clamp(30px,4vw,44px);margin-bottom:26px;text-shadow:0 0 22px #16c8ff77}
+.rgb{position:relative;padding:3px;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));background:conic-gradient(from var(--a),#14e6ff,#2b6bff,#a32bff,#ff2bb8,#ff8a1f,#14e6ff);animation:t 7s linear infinite}
+.glow{filter:drop-shadow(0 0 13px #1e8bff88)}
+.rgb>*{clip-path:polygon(0 0,calc(100% - 25px) 0,100% 25px,100% 100%,25px 100%,0 calc(100% - 25px));width:100%}
+@keyframes t{to{--a:360deg}}
+.g3{display:grid;gap:24px;grid-template-columns:repeat(3,1fr)}
+.card{background:linear-gradient(#13206aee,#0a1244ee);padding:0 0 24px;height:100%}.card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card h3{font-size:25px;margin:20px 24px 8px;color:#28e8ff}.card p{margin:0 24px}
+.shots{display:grid;gap:20px;grid-template-columns:repeat(2,1fr)}.shots img{aspect-ratio:16/9;object-fit:cover}
+.tr{background:#000;aspect-ratio:16/9;border:0;cursor:pointer;display:grid;place-items:center;background:#05092a center/cover;padding:0}
+.tr span{width:104px;height:78px;background:linear-gradient(#ff8a24,#ee5a08);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));display:grid;place-items:center;font-size:34px;color:#fff}
+.arena{background:linear-gradient(#070d34,#070d3466 30%,#070d3488 70%,#070d34),url(games/lumen-arena/arena.jpg) center/cover}
+.steps{list-style:none;padding:0;counter-reset:n}.steps li{counter-increment:n;background:linear-gradient(90deg,#14247cee,#0b144ce0);padding:18px 24px 18px 84px;margin:12px 0;position:relative;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.steps li:before{content:counter(n);position:absolute;left:0;top:0;bottom:0;width:62px;display:grid;place-items:center;background:#0fb9e8;color:#fff;font:italic 28px Osw,Impact,sans-serif}
+.note{max-width:780px;margin-top:22px;color:#b9c8f5}
+footer{padding:34px 0 46px;border-top:2px solid #1c3bb5;text-align:center;color:#a9b9ea}footer a{margin:0 12px}
+:focus-visible{outline:3px solid #35e6ff;outline-offset:3px}
+@media(max-width:820px){.g3,.shots{grid-template-columns:1fr}.hero{background:linear-gradient(180deg,#070d3400 0,#070d3400 260px,#070d34 470px),url(games/lumen-arena/hero.jpg) 34% 0/auto 480px no-repeat #070d34;min-height:0;padding:330px 0 30px}.hero img{width:min(330px,80vw)}nav .w{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.rgb{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<nav><div class="w"><a href="#play">Ways to play</a><a href="#trailer">Trailer</a><a href="#shots">Pictures</a></div></nav>
+<header class="hero"><div class="w"><div class="in"><img src="games/lumen-arena/logo.png" alt="Lumen Arena">
+<h1>Laser tag <i>in your room</i></h1><p>Your phone is the blaster and your home is the arena. Play against friends, team up or fight the drones alone.</p>
+<a class="b" href="#trailer">Watch the trailer</a><span class="b s">Coming to Google Play</span></div></div></header>
+<main>
+<section id="play"><div class="w"><h2>Three ways to play</h2><div class="g3">
+<div class="glow"><div class="rgb"><div class="card"><img src="games/lumen-arena/s1.jpg" alt="Three opponents in the living room"><h3>Against friends</h3><p>Be in the same room, type a five digit code and go. Play in teams or everybody for themselves.</p></div></div></div>
+<div class="glow"><div class="rgb"><div class="card"><img src="games/lumen-arena/s4.jpg" alt="A boss drone in co-op"><h3>Co-op</h3><p>Fight the drones together. Every phone shows the same drones in the same places.</p></div></div></div>
+<div class="glow"><div class="rgb"><div class="card"><img src="games/lumen-arena/s5.jpg" alt="Drones in the room"><h3>Solo</h3><p>Waves of drones fly around your real room. Shoot off their wings and watch them crash.</p></div></div></div>
+</div></div></section>
+<section id="trailer"><div class="w"><h2>Trailer</h2><div class="glow"><div class="rgb"><button class="tr" aria-label="Play the trailer. This loads YouTube." style="background-image:url(games/lumen-arena/trailer.jpg)"><span aria-hidden="true">&#9654;</span></button></div></div><p class="note">Pressing play loads the video from YouTube.</p></div></section>
+<section class="arena"><div class="w"><h2>How a match works</h2><ol class="steps">
+<li>Everybody joins the same Wi-Fi. No Wi-Fi? One phone turns on its hotspot.</li>
+<li>One player hosts, the others type the code.</li>
+<li>Look around so the phones learn the room.</li>
+<li>Tag your friends. The camera finds them and gives them a glowing outline.</li></ol>
+<p class="note">Needs an Android phone that supports Google Play Services for AR. Clear some space, look where you walk and mind the people around you.</p></div></section>
+<section id="shots"><div class="w"><h2>Pictures from the game</h2><div class="shots">
+<div class="glow"><div class="rgb"><img src="games/lumen-arena/s2.jpg" alt="A close fight against another player" loading="lazy"></div></div>
+<div class="glow"><div class="rgb"><img src="games/lumen-arena/s3.jpg" alt="Two players against drones" loading="lazy"></div></div>
+<div class="glow"><div class="rgb"><img src="games/lumen-arena/s6.jpg" alt="The blasters" loading="lazy"></div></div>
+<div class="glow"><div class="rgb"><img src="games/lumen-arena/s7.jpg" alt="A match with four players" loading="lazy"></div></div>
+</div></div></section>
+</main>
+<footer><p>Lumen Arena by Ainstein</p><p><a href="lumen-arena-privacy-policy.html">Privacy policy</a><a href="mailto:ainsteindev@gmail.com">ainsteindev@gmail.com</a></p></footer>
+<script>document.querySelector('.tr').onclick=function(){var f=document.createElement('iframe');f.className='tr';f.src='https://www.youtube-nocookie.com/embed/a3QwcsKSSqU?autoplay=1';f.allow='autoplay; fullscreen';f.title='Lumen Arena trailer';this.replaceWith(f)}</script>
+</body></html>
