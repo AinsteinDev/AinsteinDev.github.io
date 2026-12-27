@@ -1,0 +1,11 @@
+header,main,footer{width:min(1160px,100% - 44px);margin:auto}
+header{display:flex;gap:44px;align-items:center;padding:9svh 0 7svh}#lg{height:190px;flex:none}
+h1{font-weight:800;font-size:clamp(42px,6.4vw,92px);letter-spacing:-.045em;line-height:1}header p{font-size:22px;margin-top:12px;color:#d4dde0}.ct{display:flex;flex-wrap:wrap;gap:4px 28px}.ct a{min-height:44px;display:inline-flex;align-items:center;font-size:18px}
+h2{font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1.1}h3{font-weight:700;font-size:25px;letter-spacing:-.02em;line-height:1.2}
+section{border-top:2px solid #2a3338;padding:38px 0}.ab{display:grid;grid-template-columns:250px 1fr;gap:30px}.ab h3:not(:first-child){margin-top:36px}
+p,li{color:#d4dde0}ul{padding-left:20px;margin-top:14px}li{margin:5px 0;padding-left:4px}li::marker{color:var(--cy)}.meta{color:var(--cy);margin-bottom:8px}.ab p,.bd p{max-width:68ch}
+article{padding:34px 0 40px;border-bottom:1px solid #2a3338}article:last-child{border:0}.hd{display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline;margin-bottom:8px}.hd h3{font-size:32px}.bd p a{margin-right:22px;display:inline-block;min-height:40px;padding-top:10px}
+.md{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.md>*{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#111}.md>:first-child{grid-column:span 2;grid-row:span 2;height:100%}
+footer{display:flex;justify-content:space-between;padding:20px 0 40px;border-top:2px solid #2a3338}
+@media(max-width:760px){header{flex-direction:column;align-items:flex-start;gap:22px;padding-top:40px}#lg{height:120px}.ab{grid-template-columns:1fr;gap:12px}.hd h3{font-size:27px}}
+@media print{html,p,li,h1,h2,h3,.meta{background:#fff!important;color:#000!important}html{font-size:11pt}header{padding:0 0 10pt}#lg{height:80pt}h1{font-size:30pt}header p{font-size:12pt}h2{font-size:16pt}h3,.hd h3{font-size:13pt}section{padding:10pt 0;border-color:#999}article{padding:8pt 0;break-inside:avoid}.md video,footer{display:none}.md{grid-template-columns:repeat(3,1fr)}.md>*,.md>:first-child{grid-column:auto;grid-row:auto}.ab{grid-template-columns:110pt 1fr}}
