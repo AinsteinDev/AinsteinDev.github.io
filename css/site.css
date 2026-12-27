@@ -21,9 +21,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bar .home svg{height:44px;filter:drop-shadow(0 1px 5px #000a)}
 .bar a.l{font-weight:600;font-size:16px;text-decoration:none;min-height:44px;display:flex;align-items:center;text-shadow:0 1px 8px #000}
 .bar a.l:hover{color:var(--cy)}
-.snd{width:46px;height:44px;display:grid;place-items:center;background:#000a;border-radius:4px}
-.snd svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
-.snd .w{display:none}.snd[aria-pressed=true] .w{display:block}.snd[aria-pressed=true] .x{display:none}.snd[aria-pressed=true] svg{stroke:var(--cy)}
 .grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.055}
 .hit{cursor:pointer;fill:transparent}
 .lit{opacity:0;fill:#fff;transition:opacity .35s;pointer-events:none}.lit.on{opacity:1;transition:none}

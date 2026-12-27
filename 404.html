@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unplugged | Ainstein</title><meta name="robots" content="noindex"><meta name="theme-color" content="#000000">
-<link rel="icon" href="/a/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/site.css">
+<link rel="icon" href="/a/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/site.css?v=2">
 <style>
 body{min-height:100svh;overflow:hidden;cursor:crosshair}canvas{position:fixed;inset:0}
 main{position:relative;z-index:2;min-height:100svh;display:grid;align-content:end;padding:0 6vw 11svh;pointer-events:none}main a{pointer-events:auto}
@@ -10,9 +10,9 @@ h1{font-weight:800;font-size:clamp(52px,10vw,170px);letter-spacing:-.05em;line-h
 .b{justify-self:start;margin-top:26px;background:var(--cy);color:#00161a;font-weight:800;font-size:21px;min-height:58px;padding:0 28px;display:flex;align-items:center;text-decoration:none;border-radius:8px}
 </style>
 </head>
-<body><div class="bar"><a class="home" href="/" aria-label="Ainstein, main page"></a><button class="snd" aria-pressed="false" aria-label="Sound"></button></div><canvas id="c" aria-hidden="true"></canvas>
+<body><div class="bar"><a class="home" href="/" aria-label="Ainstein, main page"></a></div><canvas id="c" aria-hidden="true"></canvas>
 <main><h1>Unplugged.</h1><p id="m" aria-live="polite">There's no page at this address. These drones probably pulled the cable. Shoot them.</p><a class="b" href="/">Plug me back in</a></main>
-<script src="/js/site.js"></script><script>
+<script src="/js/site.js?v=2"></script><script>
 grain();const a=new Arena($('#c'),{fixed:true,n:5,size:1.25,top:.12,band:.4,from:[.5,1.02],onhit:n=>$('#m').textContent=n<5?n+' down. The page is still missing.':n<12?n+' down. This does not help, but it looks good.':n+' down. The page is still missing, but the drones are sorry now.'});
 addEventListener('resize',()=>a.resize());addEventListener('pointerdown',e=>{if(!e.target.closest('a,button'))a.shoot(e.clientX,e.clientY)});(function l(t){requestAnimationFrame(l);a.draw(t)})(0);
 </script></body></html>

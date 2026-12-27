@@ -12,15 +12,6 @@ const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
 const ROOT=new URL('..',document.currentScript.src).href;
 const KEYS={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'};
 
-/* ---------- sound: off until the visitor turns it on ---------- */
-let AC=null,soundOn=false;
-function tone(f=440,t=.18,type='triangle',v=.12,to,delay=0){if(!soundOn)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+delay;
-  o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);
-  g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+t)}
-const NOTE={u:660,r:784,d:523,l:587,up:330,right:392,down:262,left:294};
-$$('.snd').forEach(b=>{b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500Z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>';
-  b.onclick=()=>{soundOn=!soundOn;AC=AC||new (window.AudioContext||webkitAudioContext)();AC.resume();b.setAttribute('aria-pressed',soundOn);tone(523);tone(784,.25,'triangle',.12,0,.09)}});
-
 /* ---------- controller ---------- */
 const BTN={u:[748,440],r:[817,510],d:[748,578],l:[680,510]},DIR={up:[345,440],right:[413,510],down:[345,577],left:[276,510]};
 function padSVG(){const hit=(id,[x,y],n)=>`<circle class="lit" data-lit="${id}" cx="${x}" cy="${y}" r="31"/><circle class="hit" data-b="${id}" role="button" tabindex="0" aria-label="${n}" cx="${x}" cy="${y}" r="${id.length>1?36:42}"/>`;
@@ -28,11 +19,11 @@ function padSVG(){const hit=(id,[x,y],n)=>`<circle class="lit" data-lit="${id}" 
   return `<path class="padbody" fill="#43DBE8" d="${PAD}"/><path d="${DPAD}"/>`+Object.values(BTN).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="35"/>`).join('')+
   Object.entries(DIR).map(([k,p])=>hit(k,p,'D-pad '+k)).join('')+Object.entries(BTN).map(([k,p])=>hit(k,p,W[k]+' button')).join('')}
 const seen=[],CODE='up,up,down,down,left,right,left,right';
-function press(root,k){const l=$(`[data-lit="${k}"]`,root);if(l){l.classList.add('on');setTimeout(()=>l.classList.remove('on'),140)}tone(NOTE[k]);
+function press(root,k){const l=$(`[data-lit="${k}"]`,root);if(l){l.classList.add('on');setTimeout(()=>l.classList.remove('on'),140)}
   seen.push(k);if(seen.length>8)seen.shift();if(seen.join()===CODE){seen.length=0;party()}}
 function wirePad(root,cb){$$('[data-b]',root).forEach(e=>{const go=()=>{press(root,e.dataset.b);cb&&cb(e.dataset.b)};
   e.addEventListener('click',go);e.addEventListener('keydown',v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();go()}})})}
-function party(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'square',.07,0,i*.11));if(calm)return;
+function party(){if(calm)return;
   const s=['a/plant/cat-ginger.webp','a/lumen/drone.webp','a/plant/cat-tuxedo.webp','a/plant/sunflower.webp','a/lumen/drone2.webp'];
   for(let i=0;i<34;i++){const e=new Image;e.className='party';e.alt='';e.src=ROOT+s[i%5];e.style.cssText=`left:${Math.random()*94}vw;width:${60+Math.random()*80}px`;document.body.append(e);
     e.animate([{transform:'none'},{transform:`translateY(${innerHeight+420}px) rotate(${(Math.random()-.5)*900}deg)`}],{duration:1800+Math.random()*2200,delay:i*70,easing:'cubic-bezier(.4,.1,.8,.7)',fill:'backwards'}).onfinish=()=>e.remove()}}
@@ -58,15 +49,15 @@ class Arena{
   constructor(cv,o={}){Object.assign(this,{cv,n:4,top:.12,band:.34,size:1,cx:.5,rx:.43,from:[.78,1],hits:0},o);this.im=['drone','drone2'].map(n=>{const i=new Image;i.src=ROOT+`a/lumen/${n}.webp`;return i});this.shots=[];this.bits=[];this.size0=this.size;this.resize();
     this.d=[...Array(this.n)].map((_,i)=>({p:i*2.4+.6,k:i,t:i%3?1:0,dead:0}))}
   resize(){this.W=this.cv.parentNode.clientWidth;this.H=this.fixed?innerHeight:this.cv.parentNode.clientHeight;if(this.fixed)this.W=innerWidth;this.x=fit(this.cv,this.W,this.H,this.W<760?1.25:2);this.size=this.size0*(this.W<700?.6:1)}
-  shoot(x,y){const s={x,y,l:1};this.shots.push(s);tone(1500,.15,'square',.045,190);let hit=null,now=performance.now();for(const d of this.d)if(!d.dead&&Math.hypot(d.x-x,d.y-y)<Math.max(44,d.w*.5)){hit=d;break}
-    if(hit){Object.assign(hit,{dead:now,vx:(Math.random()-.5)*7,vy:-7,r:0,vr:(Math.random()-.5)*.4});this.hits++;tone(170,.5,'sawtooth',.09,38);for(let i=0;i<30;i++)this.bits.push({x:hit.x,y:hit.y,a:Math.random()*6.3,v:3+Math.random()*10,l:1,c:['#ff8a1f','#25e0ff','#fff'][i%3]});this.onhit&&this.onhit(this.hits)}
+  shoot(x,y){const s={x,y,l:1};this.shots.push(s);let hit=null,now=performance.now();for(const d of this.d)if(!d.dead&&Math.hypot(d.x-x,d.y-y)<Math.max(44,d.w*.5)){hit=d;break}
+    if(hit){Object.assign(hit,{dead:now,vx:(Math.random()-.5)*7,vy:-7,r:0,vr:(Math.random()-.5)*.4});this.hits++;for(let i=0;i<30;i++)this.bits.push({x:hit.x,y:hit.y,a:Math.random()*6.3,v:3+Math.random()*10,l:1,c:['#ff8a1f','#25e0ff','#fff'][i%3]});this.onhit&&this.onhit(this.hits)}
     else for(let i=0;i<8;i++)this.bits.push({x,y,a:Math.random()*6.3,v:1+Math.random()*4,l:.7,c:'#25e0ff'});return hit}
   draw(t){const{x:c,W,H}=this,q=calm?1:t/1000;c.clearRect(0,0,W,H);
     for(const d of this.d){const im=this.im[d.t];if(!im.complete||!im.width)continue;const z=(.75+.25*Math.sin(q*.45+d.p*3)),w=im.width*(d.t?.52:.46)*z*this.size,h=w*im.height/im.width;d.w=w;
       if(d.dead){d.x+=d.vx;d.y+=d.vy;d.vy+=.55;d.r+=d.vr;if(t-d.dead>2300){d.dead=0;d.born=t}else{c.save();c.translate(d.x,d.y);c.rotate(d.r);c.globalAlpha=.9;c.drawImage(im,-w/2,-h/2,w,h);c.restore()}continue}
       const g=d.born?clamp((t-d.born)/900):1,sx=Math.sin(q*.36+d.p*2.1);d.x=W*(this.cx+this.rx*sx)+(1-g)*W*(sx<0?-.6:.6);d.y=H*(this.top+this.band*((d.k*.37)%1)+.035*Math.sin(q*1.5+d.p));
       c.save();c.translate(d.x,d.y);c.rotate(Math.cos(q*.36+d.p*2.1)*.22);c.drawImage(im,-w/2,-h/2,w,h);c.restore()}
-    this.shots=this.shots.filter(s=>(s.l-=.075)>0);c.lineCap='round';for(const s of this.shots){const fx=this.from[0]*W,fy=this.from[1]*H;c.globalAlpha=s.l;for(const[w,k]of[[22,'#25c8ff44'],[9,'#25c8ff'],[3,'#fff']]){c.strokeStyle=k;c.lineWidth=w*s.l;c.beginPath();c.moveTo(fx,fy);c.lineTo(s.x,s.y);c.stroke()}}
+    this.shots=this.shots.filter(s=>(s.l-=.075)>0);c.lineCap='round';for(const s of this.shots){const fx=this.from[0]*W,fy=this.from[1]*H;c.globalAlpha=s.l;for(const[w,k]of[[22,(this.col||'#25c8ff')+'44'],[9,this.col||'#25c8ff'],[3,'#fff']]){c.strokeStyle=k;c.lineWidth=w*s.l;c.beginPath();c.moveTo(fx,fy);c.lineTo(s.x,s.y);c.stroke()}}
     this.bits=this.bits.filter(b=>(b.l-=.028)>0);for(const b of this.bits){b.x+=Math.cos(b.a)*b.v;b.y+=Math.sin(b.a)*b.v+1;b.v*=.94;c.globalAlpha=b.l;c.fillStyle=b.c;c.fillRect(b.x,b.y,6,6)}c.globalAlpha=1}
 }
-$$('.home').forEach(h=>h.innerHTML=`<svg viewBox="40 50 1140 1370" aria-hidden="true"><path d="${LINE}" fill="none" stroke="#fff" stroke-width="46"/><path d="${PAD}" fill="#43DBE8"/><path d="${PLUG}" fill="#fff"/></svg>`);
+$$('.home').forEach(h=>h.innerHTML=`<svg viewBox="40 50 1140 1370" aria-hidden="true"><path d="${LINE}" fill="none" stroke="#fff" stroke-width="46"/><path d="${PAD}" fill="#43DBE8"/><path d="${DPAD}" stroke="#000" stroke-width="14"/>${Object.values(BTN).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="42"/>`).join('')}<path d="${PLUG}" fill="#fff"/></svg>`);

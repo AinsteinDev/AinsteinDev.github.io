@@ -12,16 +12,30 @@
 <meta name="theme-color" content="#f6e7c6">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" href="../a/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="../css/plant.css">
+<link rel="stylesheet" href="../css/site.css?v=2"><link rel="stylesheet" href="../css/plant.css?v=2">
 </head>
 <body>
 <a class="skip" href="#grow">Skip to the game</a>
-<div class="bar"><a class="home" href="../" aria-label="Ainstein, main page"></a><a class="l" href="#grow">Plants</a><a class="l" href="#day">A day</a><a class="l" href="#trailer">Trailer</a><button class="snd" aria-pressed="false" aria-label="Sound"></button></div>
+<div class="bar"><a class="home" href="../" aria-label="Ainstein, main page"></a><a class="l" href="#open">Play</a><a class="l" href="#grow">Plants</a><a class="l" href="#trailer">Trailer</a></div>
 <main>
-<header class="hero"><img class="bg" src="../a/plant/hero.webp" alt="Grandma holds a sunflower in front of her shop" fetchpriority="high">
+<header class="walk" id="top"><div class="front">
+  <img class="in1" src="../a/plant/inside.webp" alt="Inside the shop. A customer carries a plant past the shelves.">
+  <div class="fr"><img class="bg" src="../a/plant/hero.webp" alt="Grandma holds a sunflower in front of her shop" fetchpriority="high"></div>
+  <p class="bell">Come in, the door's open.</p>
   <div class="card"><h1>Grandma's Plant Shop</h1><p>Grandma left you the keys. The shelves are empty, the soil is waiting and the first customer is on the way.</p>
   <!-- When the game is out: replace the span with <a class="btn" href="PLAY STORE LINK">Get it on Google Play</a> -->
-  <p class="row"><span class="soon">Coming soon to Google Play</span><a class="btn" href="#trailer">Watch the trailer</a></p></div></header>
+  <p class="row"><span class="soon">Coming soon to Google Play</span><a class="btn" href="#open">Come in</a></p></div></div></header>
+
+<section class="till" id="open" aria-label="Run the till">
+  <img class="q" src="../a/plant/queue.webp" alt="Customers wait in line with their plants" loading="lazy"><i class="eve"></i>
+  <div class="pill l"><span id="gd">Day 1</span></div><div class="pill l2">Until sunset <b id="gt">1:00</b></div><div class="pill r"><i class="coin"></i><b id="gm">$0.00</b></div>
+  <div class="intro"><h2>Your turn at the till</h2><p>Tap the plants to scan them, then give the right change. You have until sunset.</p><button class="btn" id="go">Flip the sign to OPEN</button></div>
+  <div class="work" hidden>
+    <div class="cust"><svg class="mood" viewBox="0 0 100 112" role="img" aria-label="Customer mood"><path d="M10 2H90a8 8 0 0 1 8 8V84a8 8 0 0 1 -8 8H60L50 108L40 92H10a8 8 0 0 1 -8 -8V10a8 8 0 0 1 8 -8Z" fill="#fffdf3" stroke="#6fb040" stroke-width="4"/><circle cx="50" cy="47" r="33" fill="#ffd83d" stroke="#e0a81b" stroke-width="3"/><circle cx="39" cy="40" r="4.500" fill="#4a2a12"/><circle cx="61" cy="40" r="4.500" fill="#4a2a12"/><path id="mo" d="M34 54Q50 72 66 54" fill="none" stroke="#4a2a12" stroke-width="5" stroke-linecap="round"/></svg><div class="buy"></div></div>
+    <div class="scr1"><h3>Checkout</h3><ol id="ls"></ol><p>Total <b id="tt">$0.00</b></p></div>
+    <div class="scr2" aria-live="polite"><p>Customer paid <b id="pd">$0.00</b></p><p>Change to give <b id="cg">$0.00</b></p><p>Given back <b id="gb">$0.00</b></p><div><button id="un">Take back</button><button id="ok">Confirm</button></div></div>
+    <div class="cash" role="group" aria-label="Cash drawer"></div><p class="tell" id="tl" aria-live="polite"></p></div>
+</section>
 
 <section id="grow" class="grow"><div class="wrap"><h2>13 plants to grow</h2><p class="lead">These look thirsty. Give them some water.</p>
   <ul class="shelf"><li><button data-n="Kale"><img src="../a/plant/kale.webp" alt="" loading="lazy"><span>Kale</span></button></li><li><button data-n="Rosemary"><img src="../a/plant/rosemary.webp" alt="" loading="lazy"><span>Rosemary</span></button></li><li><button data-n="Mint"><img src="../a/plant/mint.webp" alt="" loading="lazy"><span>Mint</span></button></li><li><button data-n="Basil"><img src="../a/plant/basil.webp" alt="" loading="lazy"><span>Basil</span></button></li><li><button data-n="Chili"><img src="../a/plant/chili.webp" alt="" loading="lazy"><span>Chili</span></button></li><li><button data-n="Lavender"><img src="../a/plant/lavender.webp" alt="" loading="lazy"><span>Lavender</span></button></li><li><button data-n="Tomato"><img src="../a/plant/tomato.webp" alt="" loading="lazy"><span>Tomato</span></button></li><li><button data-n="Coriander"><img src="../a/plant/coriander.webp" alt="" loading="lazy"><span>Coriander</span></button></li><li><button data-n="Spinach"><img src="../a/plant/spinach.webp" alt="" loading="lazy"><span>Spinach</span></button></li><li><button data-n="Sunflower"><img src="../a/plant/sunflower.webp" alt="" loading="lazy"><span>Sunflower</span></button></li><li><button data-n="Orchid"><img src="../a/plant/orchid.webp" alt="" loading="lazy"><span>Orchid</span></button></li><li><button data-n="Rare Bloom"><img src="../a/plant/rarebloom.webp" alt="" loading="lazy"><span>Rare Bloom</span></button></li><li><button data-n="Bonsai"><img src="../a/plant/bonsaitree.webp" alt="" loading="lazy"><span>Bonsai</span></button></li></ul><p class="count" aria-live="polite"><b id="gn">0</b> of 13 fully grown</p></div></section>
@@ -45,6 +59,6 @@
 </main>
 <footer><div class="wrap"><a href="../">More games by Ainstein</a><a href="https://www.youtube.com/@Ainstein_Gamedev">YouTube</a><a href="privacy-policy.html">Privacy policy</a><a href="mailto:ainsteindev@gmail.com">ainsteindev@gmail.com</a></div></footer>
 <button class="walker" aria-label="Pet the cat"><img src="../a/plant/cat-ginger.webp" width="266" height="420" alt=""></button>
-<script src="../js/site.js"></script><script src="../js/plant.js"></script>
+<script src="../js/site.js?v=2"></script><script src="../js/till.js?v=2"></script><script src="../js/plant.js?v=2"></script>
 </body>
 </html>

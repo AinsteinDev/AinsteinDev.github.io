@@ -12,11 +12,11 @@
 <meta name="theme-color" content="#060b2c">
 <link rel="icon" href="games/lumen-arena/icon.png">
 <link rel="preload" href="a/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css"><link rel="stylesheet" href="css/lumen.css">
+<link rel="stylesheet" href="css/site.css?v=2"><link rel="stylesheet" href="css/lumen.css?v=2">
 </head>
 <body>
 <a class="skip" href="#modes">Skip to the game</a>
-<div class="bar"><a class="home" href="./" aria-label="Ainstein, main page"></a><a class="l" href="#modes">Modes</a><a class="l" href="#skins">Skins</a><a class="l" href="#trailer">Trailer</a><button class="snd" aria-pressed="false" aria-label="Sound"></button></div>
+<div class="bar"><a class="home" href="./" aria-label="Ainstein, main page"></a><a class="l" href="#play">Play</a><a class="l" href="#skins">Skins</a><a class="l" href="#trailer">Trailer</a></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <p class="hud" aria-hidden="true"><span>Drones down</span><b id="n">0</b></p>
 <main>
@@ -24,8 +24,18 @@
   <img class="bg" src="a/lumen/hero.webp" srcset="a/lumen/hero-s.webp 900w, a/lumen/hero.webp 1400w" sizes="130vw" alt="" fetchpriority="high">
   <div class="in"><img class="logo" src="a/lumen/logo.webp" width="900" height="553" alt="Lumen AR Shooter">
     <h1>Laser tag in your room</h1><p>Your phone is the blaster and your home is the arena. Tag your friends, team up, or fight the drones alone.</p>
-    <p class="acts"><a class="go" href="https://play.google.com/store/apps/details?id=com.ainstein.lumenarena">Get it on Google Play</a><a class="go b" href="#trailer">Watch the trailer</a></p></div>
+    <p class="acts"><a class="go" href="https://play.google.com/store/apps/details?id=com.ainstein.lumenarena">Get it on Google Play</a><a class="go b" href="#play">Try it right here</a></p></div>
 </header>
+
+<section id="play" class="track" aria-label="Try it here"><div class="astage">
+  <canvas id="room" role="img" aria-label="A real living room"></canvas>
+  <div class="said"><h2>Just a room.</h2><p>Look again, through the phone.</p></div>
+  <div class="phone"><canvas id="ar" aria-hidden="true"></canvas><img class="fp" src="a/lumen/blaster.webp" alt="" loading="lazy">
+    <div class="hud2"><div class="hp"><b id="hp">100</b><i><s></s></i></div><div class="tm"><span id="wv">Wave 1</span><b id="tm">0:45</b><em id="msg" aria-live="polite"></em></div><b class="pt" id="pt">0</b><div class="am"><b id="am">12</b>/12</div></div>
+    <button class="fire" aria-label="Fire"><img src="a/lumen/ic-aim.webp" alt=""></button><button class="quit" aria-label="Stop playing">&times;</button></div>
+  <div class="panel"><h2 id="ph">Your turn</h2><p id="pp">Drones come from all sides. Turn around, and shoot them before they shoot you.</p><p class="acts"><button class="go" id="start">Start the wave</button><a class="go b" id="real" hidden href="https://play.google.com/store/apps/details?id=com.ainstein.lumenarena">Play it in your own room</a></p>
+    <p class="rooms2" role="group" aria-label="Choose a room"><button aria-pressed="true" data-r="room-lounge">Lounge</button><button aria-pressed="false" data-r="room-lythwood">Bedroom</button></p></div>
+</div></section>
 
 <section id="modes" class="modes">
   <article class="mode"><div class="v"><video poster="a/lumen/friends-poster.jpg" data-src="a/lumen/friends.mp4" muted loop playsinline preload="none" width="960" height="540" aria-label="A match in a living room. Opponents have a red outline."></video></div>
@@ -38,7 +48,7 @@
 
 <section id="skins" class="skins">
   <div class="stage"><h2>Reactive skins</h2><div class="gun"></div>
-    <div class="nm" aria-live="polite"><h3 id="sn">Event Horizon</h3><p id="sd">A caged black hole. Every knock-out feeds it.</p></div>
+    <div class="plate"><div class="nm" aria-live="polite"><span class="tab">Reactive skin: new look, shots and reload</span><h3 id="sn">Event Horizon</h3><p class="rar" id="sr">Legendary reactive skin</p><p id="sd">A caged black hole. Every knock-out feeds it.</p></div><button class="eq" id="eq">Equip</button></div>
     <div class="pick" role="group" aria-label="Choose a skin"></div>
     <p class="fair">Skins change how your blaster looks, shoots and reloads on screen. They are for looks only.</p></div>
 </section>
@@ -59,11 +69,12 @@
 
 <section class="last"><div>
   <h2>Clear some space.</h2>
+  <p>The camera picture is used on your phone while you play. It is never saved or sent to anyone.</p>
   <p>Lumen AR Shooter is free, with ads and optional purchases. It speaks English, Spanish, Portuguese, Indonesian, German, French and Japanese.</p>
   <p>You need an Android phone that supports Google Play Services for AR. Look where you walk and mind the people around you.</p>
   <p class="acts"><a class="go" href="https://play.google.com/store/apps/details?id=com.ainstein.lumenarena">Get it on Google Play</a></p></div></section>
 </main>
-<footer><a href="./">More games by Ainstein</a><a href="https://www.youtube.com/@Ainstein_Gamedev">YouTube</a><a href="lumen-arena-privacy-policy.html">Privacy policy</a><a href="mailto:ainsteindev@gmail.com">ainsteindev@gmail.com</a></footer>
-<script src="js/site.js"></script><script src="js/lumen.js"></script>
+<footer><span>Room photos: Greg Zaal, Poly Haven (CC0)</span><a href="./">More games by Ainstein</a><a href="https://www.youtube.com/@Ainstein_Gamedev">YouTube</a><a href="lumen-arena-privacy-policy.html">Privacy policy</a><a href="mailto:ainsteindev@gmail.com">ainsteindev@gmail.com</a></footer>
+<script src="js/site.js?v=2"></script><script src="js/ar.js?v=2"></script><script src="js/lumen.js?v=2"></script>
 </body>
 </html>
