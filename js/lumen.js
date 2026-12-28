@@ -10,7 +10,7 @@ $('#eq').onclick=()=>{worn=cur;document.documentElement.style.setProperty('--bea
 function eq(){$('#eq').textContent=worn===cur?'Equipped':'Equip'}
 function skin(i,first){cur=i;eq();$('#sr').textContent=RA[S[i][0]]+' reactive skin, fits all blasters';$('.plate').style.setProperty('--ra',{Legendary:'#ffb62e',Epic:'#b066ff',Rare:'#3aa0ff'}[RA[S[i][0]]]);$$('.gun img').forEach((m,j)=>m.classList.toggle('on',i===j));$$('.pick button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#sn').textContent=S[i][1];$('#sd').textContent=S[i][2];$('.skins').style.setProperty('--sk',S[i][3]);if(!first){gun.classList.remove('f');void gun.offsetWidth;gun.classList.add('f');}}
 skin(0,1);
-$('.yt').onclick=function(){const f=document.createElement('iframe');f.className='yt';f.src='https://www.youtube-nocookie.com/embed/inNZIjhHWyU?autoplay=1';f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;f.title='Lumen AR Shooter trailer';this.replaceWith(f);f.focus()};
+$('.yt').onclick=function(){const f=document.createElement('iframe');f.className='yt';f.src='https://www.youtube-nocookie.com/embed/nNGVz18cvxI?autoplay=1';f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;f.title='Lumen AR Shooter trailer';this.replaceWith(f);f.focus()};
 const bg=$('.hero .bg'),beam=$('.beam'),li=$$('.how li');
 (function loop(t){requestAnimationFrame(loop);easeLook();const sk=$('#skins').getBoundingClientRect(),inRoom=ar.frame(t)||(sk.top<innerHeight*.5&&sk.bottom>innerHeight*.5);$('#sky').style.visibility=$('.hud').style.visibility=inRoom?'hidden':'';if(!inRoom)sky.draw(t);if(calm)return;
   if(scrollY<innerHeight)bg.style.transform=`translate(${-look.x*30}px,${-look.y*20+scrollY*.18}px)`;
