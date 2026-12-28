@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lumen AR Shooter | Laser tag in your room</title>
-<meta name="description" content="Laser tag in your real room with an Android phone. Play against friends, team up against drones or fight them alone. Free on Google Play.">
+<meta name="description" content="Laser tag in your real room with an Android phone. Play against friends, team up against drones, or go solo with 40 powerups and five bosses. Free on Google Play.">
 <link rel="canonical" href="https://ainsteindev.github.io/lumen-arena.html">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ainsteindev.github.io/lumen-arena.html">
 <meta property="og:title" content="Lumen AR Shooter"><meta property="og:description" content="Laser tag in your real room. Your phone is the blaster and your home is the arena.">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#060b2c">
 <link rel="icon" href="games/lumen-arena/icon.png">
 <link rel="preload" href="a/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2"><link rel="stylesheet" href="css/lumen.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=2"><link rel="stylesheet" href="css/lumen.css?v=3">
 </head>
 <body>
 <a class="skip" href="#modes">Skip to the game</a>
@@ -23,7 +23,7 @@
 <header class="hero">
   <img class="bg" src="a/lumen/hero.webp" srcset="a/lumen/hero-s.webp 900w, a/lumen/hero.webp 1400w" sizes="130vw" alt="" fetchpriority="high">
   <div class="in"><img class="logo" src="a/lumen/logo.webp" width="900" height="553" alt="Lumen AR Shooter">
-    <h1>Laser tag in your room</h1><p>Your phone is the blaster and your home is the arena. Tag your friends, team up, or fight the drones alone.</p>
+    <h1>Laser tag in your room</h1><p>Your phone is the blaster and your home is the arena. Tag your friends, team up, or see how far you get alone.</p>
     <p class="acts"><a class="go" href="https://play.google.com/store/apps/details?id=com.ainstein.lumenarena">Get it on Google Play</a><a class="go b" href="#play">Try it right here</a></p></div>
 </header>
 
@@ -42,9 +42,18 @@
     <div class="t"><h2>Against friends</h2><p>Be in the same room, up to 8 players. One hosts, the others type a five digit code. Play in teams or everybody for themselves.</p></div></article>
   <article class="mode"><div class="v"><video poster="a/lumen/coop-poster.jpg" data-src="a/lumen/coop.mp4" muted loop playsinline preload="none" width="960" height="540" aria-label="Two friends shoot drones over a sofa"></video></div>
     <div class="t"><h2>Co-op</h2><p>Fight the drones together. Every phone shows the same drones in the same places.</p></div></article>
-  <article class="mode"><div class="v"><video poster="a/lumen/solo-poster.jpg" data-src="a/lumen/solo.mp4" muted loop playsinline preload="none" width="960" height="540" aria-label="Drones fly around a room"></video></div>
-    <div class="t"><h2>Solo</h2><p>Waves of drones fly around your real room. Shoot off their wings and watch them crash.</p></div></article>
+  <article class="mode"><div class="v"><video poster="a/lumen/solo-poster.jpg?v=2" data-src="a/lumen/solo.mp4?v=2" muted loop playsinline preload="none" width="960" height="540" aria-label="Drones fly around a room"></video></div>
+    <div class="t"><h2>Solo</h2><p>Drones fly around your real room. After every wave you choose one of three powerups, and every fifth wave brings a boss.</p></div></article>
 </section>
+
+<section class="run"><h2>Every run is different</h2><p class="lead">40 powerups. Pick one after each wave and stack them. When you go down they are gone, but your coins, level and items stay.</p>
+  <div class="cards" aria-live="polite"></div><button class="go b" id="again">Deal new cards</button>
+  <h2>Five bosses</h2><div class="bosses">
+    <figure><img src="a/lumen/boss-overlord.webp" width="640" height="480" loading="lazy" alt="Overlord, a red drone, in a bedroom"><figcaption><b>Overlord</b>Big, red and first in co-op</figcaption></figure>
+    <figure><img src="a/lumen/boss-phantom.webp" width="640" height="480" loading="lazy" alt="Phantom, a white drone with a pink eye"><figcaption><b>Phantom</b>Blinks away after every shot</figcaption></figure>
+    <figure><img src="a/lumen/boss-hivemind.webp" width="640" height="480" loading="lazy" alt="Hivemind, a green drone with a yellow eye"><figcaption><b>Hivemind</b>Keeps calling more drones</figcaption></figure>
+    <figure><img src="a/lumen/boss-tempest.webp" width="640" height="480" loading="lazy" alt="Tempest, a dark drone with lightning rods"><figcaption><b>Tempest</b>Step out of the marked lines</figcaption></figure>
+    <figure><img src="a/lumen/boss-ironclad.webp" width="640" height="480" loading="lazy" alt="Ironclad, a drone covered in armor"><figcaption><b>Ironclad</b>Shoot off its armor</figcaption></figure></div></section>
 
 <section id="skins" class="skins">
   <div class="stage"><h2>Reactive skins</h2><div class="gun"></div>
@@ -75,6 +84,6 @@
   <p class="acts"><a class="go" href="https://play.google.com/store/apps/details?id=com.ainstein.lumenarena">Get it on Google Play</a></p></div></section>
 </main>
 <footer><span>Room photos: Greg Zaal, Poly Haven (CC0)</span><a href="./">More games by Ainstein</a><a href="https://www.youtube.com/@Ainstein_Gamedev">YouTube</a><a href="lumen-arena-privacy-policy.html">Privacy policy</a><a href="mailto:ainsteindev@gmail.com">ainsteindev@gmail.com</a></footer>
-<script src="js/site.js?v=2"></script><script src="js/ar.js?v=2"></script><script src="js/lumen.js?v=2"></script>
+<script src="js/site.js?v=2"></script><script src="js/ar.js?v=2"></script><script src="js/run.js?v=3"></script><script src="js/lumen.js?v=2"></script>
 </body>
 </html>
